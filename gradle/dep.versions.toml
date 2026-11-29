@@ -1,5 +1,5 @@
 [versions]
-siolverse-messaging = "1.0.12"
+siolverse-messaging = "1.1.0"
 siolverse-user-silo = "1.1.4"
 
 [libraries]
