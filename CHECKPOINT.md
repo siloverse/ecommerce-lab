@@ -36,3 +36,18 @@ _Last updated: 2026-10-11. This document is the arbiter: if Claude asserts somet
 
 - `/api/users/me` exists here only as a chain test — this silo has no identity surface; delete when Phase 5 gives it real endpoints (if any).
 - Tests (plan 2.6).
+
+## The library owns the messaging tables (2026-11-29)
+
+Messaging library `1.2.0`. The silo no longer carries its own copy of the `messaging_outbox`
+and `messaging_inbox` definitions: that migration is deleted, and one bean,
+`MessagingSchemaMigration`, lets the library create and upgrade its tables at startup, in
+its own history table `messaging_schema_history`. The silo's own Flyway history is not
+touched, and the two version lines never meet.
+
+With it come the partial index on unpublished outbox rows and the cleanup of rows that have
+done their job (published outbox rows after 7 days, inbox rows after 30).
+
+A deleted migration cannot be removed from a database that already applied it, so the
+silo's schema on the VM was dropped and recreated empty. Started once against it: the silo's
+own migration ran, and the library's three.

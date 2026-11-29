@@ -1,14 +1,15 @@
 [versions]
-siolverse-messaging = "1.1.0"
+siloverse-messaging = "1.2.0"
 siolverse-user-silo = "1.1.4"
 
 [libraries]
 flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
 postgresql = { module = "org.postgresql:postgresql" }
 
-siloverse-messaging-core = { module = "io.github.siloverse:messaging-core", version.ref = "siolverse-messaging" }
-siloverse-messaging-rabbitmq = { module = "io.github.siloverse:messaging-rabbitmq", version.ref = "siolverse-messaging" }
-siloverse-messaging-spring = { module = "io.github.siloverse:messaging-spring", version.ref = "siolverse-messaging" }
+siloverse-messaging-flyway = { module = "io.github.siloverse:messaging-flyway", version.ref = "siloverse-messaging" }
+siloverse-messaging-core = { module = "io.github.siloverse:messaging-core", version.ref = "siloverse-messaging" }
+siloverse-messaging-rabbitmq = { module = "io.github.siloverse:messaging-rabbitmq", version.ref = "siloverse-messaging" }
+siloverse-messaging-spring = { module = "io.github.siloverse:messaging-spring", version.ref = "siloverse-messaging" }
 
 siloverse-user-silo-messages = { module = "io.github.siloverse.user-silo:messages", version.ref = "siolverse-user-silo" }
 
@@ -20,5 +21,5 @@ spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-te
 
 [bundles]
 spring-security = ["spring-boot-oauth2-resource-server"]
-siloverse-messaging = ["siloverse-messaging-core", "siloverse-messaging-rabbitmq", "siloverse-messaging-spring"]
+siloverse-messaging = ["siloverse-messaging-core", "siloverse-messaging-flyway", "siloverse-messaging-rabbitmq", "siloverse-messaging-spring"]
 
